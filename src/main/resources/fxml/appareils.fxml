@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.AppareilController" styleClass="ecran">
+
+    <Label text="Appareils du ménage" styleClass="titre"/>
+
+    <TableView fx:id="tableau" prefHeight="230">
+        <columns>
+            <TableColumn fx:id="colNom" text="Nom" prefWidth="150"/>
+            <TableColumn fx:id="colCategorie" text="Catégorie" prefWidth="130"/>
+            <TableColumn fx:id="colPuissance" text="Puissance (W)" prefWidth="110"/>
+            <TableColumn fx:id="colHeures" text="Heures/jour" prefWidth="100"/>
+            <TableColumn fx:id="colJours" text="Jours/mois" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <GridPane hgap="10" vgap="8" styleClass="carte">
+        <Label text="Nom :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="champNom" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Catégorie :" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <ComboBox fx:id="comboCategorie" editable="true" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+        <Label text="Puissance (W) :" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="champPuissance" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Heures/jour :" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+        <TextField fx:id="champHeures" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+        <Label text="Jours/mois :" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="champJours" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10">
+        <Button text="Ajouter" onAction="#ajouter"/>
+        <Button text="Modifier" onAction="#modifier"/>
+        <Button text="Supprimer" onAction="#supprimer"/>
+        <Button text="Vider le formulaire" onAction="#vider"/>
+    </HBox>
+
+    <Label text="Sélectionnez une ligne pour la modifier ou la supprimer." styleClass="note"/>
+</VBox>

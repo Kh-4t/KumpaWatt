@@ -2,7 +2,7 @@ package dao;
 
 import model.Appareil;
 import util.DatabaseConnection;
-import util.Vlidateur;
+import util.Validateur;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -11,7 +11,7 @@ import java.util.List;
 public class AppareilDAO {
 
     public int ajouter(Appareil a) throws SQLException {
-        Vlidateur.verifierAppareil(a);
+        Validateur.verifierAppareil(a);
         String sql = "INSERT INTO appareil (menage_id, nom, categorie, puissance_w, heures_jour, jours_mois) "
                 + "VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection c = DatabaseConnection.getConnection();
@@ -34,7 +34,7 @@ public class AppareilDAO {
     }
 
     public void modifier(Appareil a) throws SQLException {
-        Vlidateur.verifierAppareil(a);
+        Validateur.verifierAppareil(a);
         String sql = "UPDATE appareil SET nom=?, categorie=?, puissance_w=?, heures_jour=?, jours_mois=? WHERE id=?";
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.BudgetController" styleClass="ecran">
+
+    <Label text="Budget et alertes" styleClass="titre"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Budget mensuel (FCFA) :"/>
+        <TextField fx:id="champBudget" prefWidth="100"/>
+        <Label text="Seuil d'alerte (%) :"/>
+        <TextField fx:id="champSeuil" prefWidth="60"/>
+        <Label text="Tarif (FCFA/kWh) :"/>
+        <TextField fx:id="champTarif" prefWidth="70"/>
+        <Button text="Enregistrer et évaluer" onAction="#enregistrerEtEvaluer"/>
+    </HBox>
+
+    <VBox spacing="4" styleClass="carte">
+        <Label fx:id="labelCout"/>
+        <Label fx:id="labelAlerte" style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
+    </VBox>
+
+    <Label text="Recommandations" styleClass="sous-titre"/>
+    <ListView fx:id="listeRecommandations" prefHeight="220"/>
+
+    <Label text="Estimation indicative : ce n'est pas une facture Senelec. Les seuils sont des valeurs de démonstration."
+           styleClass="note"/>
+</VBox>

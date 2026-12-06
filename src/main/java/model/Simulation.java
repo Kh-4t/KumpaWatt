@@ -1,7 +1,7 @@
 
 package model;
 
-public class Simmulation {
+public class Simulation {
     private int id;
     private int appareilId;
     private String periode;
@@ -11,7 +11,7 @@ public class Simmulation {
     private double energieApres;
     private double economieKwh;
 
-    public Simmulation() {}
+    public Simulation() {}
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }

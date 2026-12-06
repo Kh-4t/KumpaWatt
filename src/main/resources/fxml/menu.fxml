@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="controller.MenuController">
+    <left>
+        <VBox spacing="8" styleClass="menu-lateral" prefWidth="180">
+            <Label text="KumpaWatt" styleClass="logo"/>
+            <Button text="Appareils" onAction="#ouvrirAppareils" maxWidth="Infinity"/>
+            <Button text="Tableau de bord" onAction="#ouvrirTableauBord" maxWidth="Infinity"/>
+            <Button text="Budget" onAction="#ouvrirBudget" maxWidth="Infinity"/>
+            <Button text="Simulateur" onAction="#ouvrirSimulateur" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="zoneContenu"/>
+    </center>
+</BorderPane>

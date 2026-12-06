@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+
+<VBox spacing="10" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.TableauBordController" styleClass="ecran">
+
+    <Label text="Tableau de bord" styleClass="titre"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Tarif (FCFA/kWh) :"/>
+        <TextField fx:id="champTarif" prefWidth="80"/>
+        <Button text="Recalculer" onAction="#recalculer"/>
+    </HBox>
+
+    <Label fx:id="labelTotal" style="-fx-font-size: 14px;"/>
+
+    <TableView fx:id="tableau" prefHeight="220">
+        <columns>
+            <TableColumn fx:id="colNom" text="Appareil" prefWidth="160"/>
+            <TableColumn fx:id="colKwh" text="kWh/mois" prefWidth="100"/>
+            <TableColumn fx:id="colPart" text="Part (%)" prefWidth="90"/>
+            <TableColumn fx:id="colCout" text="Coût (FCFA)" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+    <BarChart fx:id="graphique" title="Consommation par appareil (kWh)" prefHeight="260">
+        <xAxis><CategoryAxis/></xAxis>
+        <yAxis><NumberAxis/></yAxis>
+    </BarChart>
+
+    <Label text="Estimation basée sur les puissances et durées déclarées, pas sur une facture réelle."
+           styleClass="note"/>
+</VBox>

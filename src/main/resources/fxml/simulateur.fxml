@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.SimulateurController" styleClass="ecran">
+
+    <Label text="Simulateur d'économie" styleClass="titre"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Appareil :"/>
+        <ComboBox fx:id="comboAppareil" prefWidth="200"/>
+        <Label fx:id="labelActuel"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Nouvelles heures/jour :"/>
+        <TextField fx:id="champHeures" prefWidth="70"/>
+        <Label text="Tarif (FCFA/kWh) :"/>
+        <TextField fx:id="champTarif" prefWidth="70"/>
+        <Button text="Simuler" onAction="#simuler"/>
+        <Button text="Enregistrer le scénario" onAction="#enregistrer"/>
+    </HBox>
+
+    <VBox spacing="4" styleClass="carte">
+        <Label fx:id="labelAvant"/>
+        <Label fx:id="labelApres"/>
+        <Label fx:id="labelEconomie" styleClass="resultat"/>
+        <Label fx:id="labelPiste"/>
+    </VBox>
+
+    <Label text="Historique des scénarios" styleClass="sous-titre"/>
+    <TableView fx:id="tableHistorique" prefHeight="200">
+        <columns>
+            <TableColumn fx:id="colAppareil" text="Appareil" prefWidth="140"/>
+            <TableColumn fx:id="colHeures" text="Heures (avant → après)" prefWidth="160"/>
+            <TableColumn fx:id="colAvant" text="kWh avant" prefWidth="90"/>
+            <TableColumn fx:id="colApres" text="kWh après" prefWidth="90"/>
+            <TableColumn fx:id="colEco" text="Économie kWh" prefWidth="110"/>
+        </columns>
+    </TableView>
+
+    <Label text="Simulation : vos appareils ne sont pas modifiés." styleClass="note"/>
+</VBox>

@@ -2,7 +2,7 @@ package util;
 
 import model.Appareil;
 
-public class Vlidateur {
+public class Validateur {
 
     public static void verifierAppareil(Appareil a) {
         if (a == null) {
@@ -34,5 +34,5 @@ public class Vlidateur {
         }
     }
 
-    private Vlidateur() {}
+    private Validateur() {}
 }
